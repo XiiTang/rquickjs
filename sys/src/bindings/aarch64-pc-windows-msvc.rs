@@ -124,7 +124,7 @@ pub type _bindgen_ty_1 = ::core::ffi::c_int;
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub union JSValueUnion {
-    pub int32: i32,
+    pub uint64: u64,
     pub float64: f64,
     pub ptr: *mut ::core::ffi::c_void,
     pub short_big_int: i32,
@@ -133,7 +133,7 @@ pub union JSValueUnion {
 const _: () = {
     ["Size of JSValueUnion"][::core::mem::size_of::<JSValueUnion>() - 8usize];
     ["Alignment of JSValueUnion"][::core::mem::align_of::<JSValueUnion>() - 8usize];
-    ["Offset of field: JSValueUnion::int32"][::core::mem::offset_of!(JSValueUnion, int32) - 0usize];
+    ["Offset of field: JSValueUnion::int32"][::core::mem::offset_of!(JSValueUnion, uint64) - 0usize];
     ["Offset of field: JSValueUnion::float64"]
         [::core::mem::offset_of!(JSValueUnion, float64) - 0usize];
     ["Offset of field: JSValueUnion::ptr"][::core::mem::offset_of!(JSValueUnion, ptr) - 0usize];
@@ -1539,7 +1539,7 @@ unsafe extern "C" {
 }
 pub type JSInterruptHandler = ::core::option::Option<
     unsafe extern "C" fn(
-        rt: *mut JSRuntime,
+        ctx: *mut JSContext,
         opaque: *mut ::core::ffi::c_void,
     ) -> ::core::ffi::c_int,
 >;
@@ -1730,6 +1730,7 @@ unsafe extern "C" {
         ctx: *mut JSContext,
         basename: *const ::core::ffi::c_char,
         filename: *const ::core::ffi::c_char,
+        attributes: JSValue,
     ) -> JSValue;
 }
 pub const JSCFunctionEnum_JS_CFUNC_generic: JSCFunctionEnum = 0;

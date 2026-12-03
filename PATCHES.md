@@ -5,12 +5,17 @@ mirrors upstream. It is based on release 0.14.0.
 
 ## QuickJS from XiiTang/quickjs
 
-`sys/quickjs` points at the `boundless` branch of `XiiTang/quickjs`, which keeps
-QuickJS's stack guard on WASI (see that fork's `PATCHES.md`). Boundless builds
+`sys/quickjs` points at the `boundless` branch of `XiiTang/quickjs`, at QuickJS-NG 0.18.0. The release applies
+the explicit maximum on WASI. The fork retains its heap-denial hook. Boundless builds
 this crate for `wasm32-wasip1` and runs it inside wasmtime, where unbounded
 recursion must throw `RangeError` rather than trap the instance.
 
-Regression: Boundless's script runtime test that recurses without end.
+Keep the bindings aligned with the release's initialized integer storage,
+context argument to the interrupt callback, and module load attributes.
+The wrapper's existing module loader passes undefined attributes.
+
+Regression: the WASI build and Boundless's script runtime test that recurses
+without end.
 
 ## Opt in to the QuickJS heap-denial hook on WASI
 

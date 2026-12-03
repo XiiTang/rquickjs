@@ -1508,7 +1508,7 @@ unsafe extern "C" {
 }
 pub type JSInterruptHandler = ::core::option::Option<
     unsafe extern "C" fn(
-        rt: *mut JSRuntime,
+        ctx: *mut JSContext,
         opaque: *mut ::core::ffi::c_void,
     ) -> ::core::ffi::c_int,
 >;
@@ -1699,6 +1699,7 @@ unsafe extern "C" {
         ctx: *mut JSContext,
         basename: *const ::core::ffi::c_char,
         filename: *const ::core::ffi::c_char,
+        attributes: JSValue,
     ) -> JSValue;
 }
 pub const JSCFunctionEnum_JS_CFUNC_generic: JSCFunctionEnum = 0;
