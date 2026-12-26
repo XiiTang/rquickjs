@@ -31,3 +31,8 @@ invoking application Error hooks during host calls. The guest call_site tests
 exercise the actual RustFunction callback, which adds no QuickJS frame.
 Recheck this assumption and the engine patch checklist on upgrade. Retire
 the binding when upstream supports the same bounded, hook-free query.
+
+The saved PC must belong to the current operation. The submodule hides
+a previous call during implicit callbacks without a reliable position.
+Keep None for that nearest frame. Recheck the guest call_site Proxy field
+regression and tests/active-location.c when updating either fork.
