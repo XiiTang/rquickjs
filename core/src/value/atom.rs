@@ -105,6 +105,28 @@ impl<'js> Atom<'js> {
         }
     }
 
+    /// Find this filename in the first `depth` active frames, counting native
+    /// frames. Stop at the first barrier or matching frame, even without a
+    /// mapping. No JavaScript is invoked.
+    pub fn active_location(&self, depth: u32) -> Option<(i32, i32)> {
+        unsafe extern "C" {
+            fn JS_GetActiveLocation(
+                ctx: *mut qjs::JSContext,
+                filename: qjs::JSAtom,
+                depth: u32,
+                line: *mut i32,
+                column: *mut i32,
+            ) -> bool;
+        }
+        let (mut line, mut column) = (0, 0);
+        // SAFETY: the atom owns its context. The engine only reads its current
+        // stack during this call and retains neither output pointer.
+        let found = unsafe {
+            JS_GetActiveLocation(self.ctx.as_ptr(), self.atom, depth, &mut line, &mut column)
+        };
+        found.then_some((line, column))
+    }
+
     /// Create an atom from a predefined atom.
     pub fn from_predefined(ctx: Ctx<'js>, predefined: PredefinedAtom) -> Atom<'js> {
         unsafe { Atom::from_atom_val(ctx, predefined as qjs::JSAtom) }
